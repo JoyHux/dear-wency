@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#f8e9ee"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Dear Wency · 你的秘密花园</title>
+<script src="./config.js"></script><script src="./api.js"></script>
 <style>
 :root{--rose:#c77e98;--ink:#755b66;--muted:#a58c96;--paper:#fffaf7;--pink:#f4dce4;--green:#9bb79a}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fbf0f2,#f3edf8 60%,#eef4eb);min-height:100vh}
@@ -33,50 +34,20 @@ input{width:100%;padding:14px;border-radius:15px;border:1px solid #ead4dd;backgr
 .modal{display:none;position:fixed;inset:0;background:#45323d70;z-index:10;place-items:center;padding:20px}.modalbox{width:min(100%,380px);background:#fffaf7;border-radius:24px;padding:23px;text-align:center;box-shadow:0 15px 45px #49303c35}.modalbox .big{font-size:48px}.modalbox p{font-size:14px;line-height:1.85;white-space:pre-wrap}.modalbox textarea{width:100%;min-height:85px;border:1px solid #ead4dd;border-radius:13px;padding:10px;resize:vertical}
 .toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);background:#755b66;color:white;padding:10px 18px;border-radius:25px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
 @media(max-width:370px){.heroButtons{gap:4px}.heroButtons button{font-size:10px}.heroButtons b{font-size:19px}.stat{font-size:11px}}
-</style></head>
+.diaryLink{background:linear-gradient(135deg,#fffaf7,#f7e9ec)}.diaryLink h2{font-size:20px}.diaryLink a{display:inline-block;text-decoration:none;font-size:13px;text-align:center}.bed small{display:block}.garden-actor{font-size:16px;padding:8px;border:1px solid #ead4dd;border-radius:9px;background:white;color:#755b66}button:disabled{opacity:.6;cursor:not-allowed}.modalbox{max-height:85vh;overflow:auto}.message{white-space:pre-wrap}</style></head>
 <body>
-<section class="screen" id="lock"><div class="panel"><div class="flower">🌷</div><div class="logo">Dear Wency</div><p class="sub">A Little Garden of Happiness</p><p class="hint">一座只属于你的秘密花园。<br>愿这里每天都有一点快乐、温柔与爱。</p><input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="四位密码"><button class="primary" id="unlock">打开花园 ♡</button><div class="error" id="error"></div><p class="hint">a little place made with love · Shawn</p></div></section>
+<section class="screen" id="lock"><div class="panel"><div class="flower">🌷</div><div class="logo">Dear Wency</div><p class="sub">A Little Garden of Happiness</p><p class="hint">一座属于你们的秘密花园。<br>愿这里每天都有一点快乐、温柔与爱。</p><input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="四位密码"><button class="primary" id="unlock">打开花园 ♡</button><div class="error" id="error"></div><p class="hint">a little place made with love · Shawn</p></div></section>
 <main id="app">
-<div class="topbar"><span class="pill">🌷 Wency 的秘密花园</span><span class="pill" id="date"></span></div>
+<div class="topbar"><span class="pill">🌷 我们的秘密花园</span><span class="pill" id="date"></span></div><section class="section" style="padding:10px 14px"><label for="gardener">今天是谁来花园啦？</label><select class="garden-actor" id="gardener"><option>Shawn</option><option>Wency</option></select><p class="note">名字仅用于标记操作，不是身份验证。</p></section>
 <section class="hero" id="hero">
 <div class="heroButtons">
 <button id="waterBtn"><b>🫗</b>浇水</button><button id="seedBtn"><b>🌱</b>播种</button><button id="shopBtn"><b>🪴</b>花种商店</button><button id="surpriseBtn"><b>💌</b>每日惊喜</button><button id="letterBtn"><b>📖</b>Shawn的信</button>
 </div></section>
-<div class="stats"><div class="stat">🌸 花朵<strong id="count">0</strong></div><div class="stat">💧 露水<strong id="water">3</strong></div><div class="stat">🌱 花种<strong id="seeds">3</strong></div><div class="stat">⭐ 等级<strong id="level">1</strong></div></div>
-<section class="section"><h2>我的小花圃</h2><div class="beds" id="beds"></div><p class="note">点击空花圃播种；给花浇水，让它慢慢长大。每一朵花都代表一份小小的快乐。</p></section>
-<section class="section"><h2>今日花园日记</h2><div class="message" id="daily"></div><div class="progress"><i id="xpbar"></i></div><p class="note" id="xptext">今天也在认真生活。</p></section>
-<section class="section"><h2>Shawn 留给你的小纸条</h2><div class="letter" id="letterText">不需要每天都很厉害。认真生活已经很棒了，累的时候就歇一歇。愿你每天都有一点小小的快乐。♡</div><p class="note">— Shawn</p></section>
-<div class="footer">“愿你有奔赴热爱的勇气，也有享受日常的闲暇。”</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><p class="note" id="cloudStatus" aria-live="polite">尚未连接共享花园</p><button class="action" id="refreshGarden" style="flex:0 0 auto;min-width:0">↻ 同步</button></div><div class="stats"><div class="stat">🌸 花朵<strong id="count">0</strong></div><div class="stat">💧 露水<strong id="water">3</strong></div><div class="stat">🌱 花种<strong id="seeds">3</strong></div><div class="stat">⭐ 等级<strong id="level">1</strong></div></div>
+<section class="section"><h2>我们的小花圃</h2><div class="beds" id="beds"></div><p class="note">点击空花圃播种；给花浇水，让它慢慢长大。每一朵花都代表一份小小的快乐。</p></section>
+<section class="section"><h2>今日寄语</h2><div class="message" id="daily"></div><div class="progress"><i id="xpbar"></i></div><p class="note" id="xptext">今天也在认真生活。</p></section>
+<section class="section"><h2>Shawn 留给你的小纸条</h2><div class="letter" id="letterText">今天也辛苦啦。希望你忙完一天之后，能把工作的事情暂时放一放，吃点喜欢的东西，舒舒服服地休息一会儿。你不需要每天都把所有事情做到最好，也不用总是那么懂事、那么替别人着想。偶尔把自己放在第一位，也完全没关系。愿你今晚睡得安稳，明天醒来又有新的好心情。</div><p class="note" id="letterMeta">— Shawn</p></section>
+<section class="section diaryLink"><div><h2>Wency’s Diary · 时光日记</h2><p class="note">记下今日心情，收藏每一个平凡的日子。私人日记由独立账号保护。</p></div><a class="primary" href="./diary.html">打开日记本 ♡</a></section><div class="footer">“愿你有奔赴热爱的勇气，也有享受日常的闲暇。”</div>
 </main>
 <div class="modal" id="modal"><div class="modalbox"><div class="big" id="emoji">💌</div><h3 id="mtitle">一份小惊喜</h3><p id="mtext"></p><div id="extra"></div><button class="primary" id="close" style="margin-top:12px">收下啦 ♡</button></div></div><div class="toast" id="toast"></div>
-<script>
-const PASSWORD="1206", flowers=["🌷","🌼","🌸","🌻","🪻","🌺","💐"];
-const notes=["今天也辛苦啦。愿你把忙碌暂时放在身后，给自己一点轻松和快乐。","生活不只有待办清单，还有晚风、花朵和慢慢吃完的一顿饭。","你不必时时刻刻都闪闪发光，安心做自己就已经很好。","愿今天有一点好天气、一顿好吃的饭，和一个不被催促的夜晚。","希望你认真工作的同时，也一直记得好好照顾自己。"];
-const surprises=[["🌷","今天的花","愿你今天遇见的温柔，比昨天多一点。"],["☀️","晴天邮局","再忙也别忘了抬头看看天空。你值得拥有不赶时间的片刻。"],["🧸","休息提醒","喝点水，伸个懒腰，休息五分钟。今天也要照顾好自己。"],["💌","Shawn 的小纸条","世界很大，事情很多，但你不用一个人把所有事情都扛起来。"]];
-let s=JSON.parse(localStorage.getItem("dearWencyV2")||'{"beds":[0,0,0,0,0,0],"water":3,"seeds":3,"count":0,"xp":0,"lastDay":""}');
-const $=x=>document.getElementById(x);
-function persist(){localStorage.setItem("dearWencyV2",JSON.stringify(s));render()}
-function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
-function modal(e,t,m,extra=""){$("emoji").textContent=e;$("mtitle").textContent=t;$("mtext").textContent=m;$("extra").innerHTML=extra;$("modal").style.display="grid"}
-function render(){
- $("water").textContent=s.water;$("seeds").textContent=s.seeds;$("count").textContent=s.count;$("level").textContent=1+Math.floor(s.xp/5);
- $("beds").innerHTML=s.beds.map((v,i)=>`<button class="bed" data-bed="${i}"><span class="plant">${v?flowers[(v-1)%7]:"🌱"}</span><small>${v?["刚刚发芽","长出新叶","含苞待放","开花啦！","花香满园","盛放中","满满的花意"][Math.min(v-1,6)]:"点击播种"}</small></button>`).join("");
- $("beds").querySelectorAll("button").forEach(b=>b.onclick=()=>plant(+b.dataset.bed));
- let pct=(s.xp%5)/5*100;$("xpbar").style.width=pct+"%";$("xptext").textContent=`花园成长值 ${s.xp%5}/5 · 再收获一点快乐，花园就升级啦。`;
-}
-function plant(i){if(s.beds[i]){modal(flowers[(s.beds[i]-1)%7],"花圃小记","这朵花是你亲手照料的快乐。希望你今天也有好心情。");return}if(!s.seeds){toast("花种不够啦，去商店领一点吧");return}s.seeds--;s.beds[i]=1;s.count++;s.xp++;persist();toast("种下一朵小花啦 🌱")}
-$("unlock").onclick=()=>{if($("pass").value===PASSWORD){$("lock").style.display="none";$("app").style.display="block";render()}else $("error").textContent="密码好像不对，再试一次吧 ♡"};
-$("pass").onkeydown=e=>{if(e.key==="Enter")$("unlock").click()};
-$("waterBtn").onclick=()=>{if(!s.water){toast("露水用完啦，去商店补充一点");return}let i=s.beds.findIndex(v=>v>0&&v<7);if(i<0){toast("先种下一朵花吧 🌱");return}s.water--;s.beds[i]++;s.xp++;if(s.beds[i]===7){s.count++;modal("🌺","花开啦！","每一份认真照料，都会在某个时刻开花。今天也谢谢你。")}persist()};
-$("seedBtn").onclick=()=>{if(!s.seeds){s.seeds++;toast("获得一颗花种 🌱")}else{let i=s.beds.findIndex(v=>!v);if(i>=0)plant(i);else toast("花圃都种满啦，去商店看看吧")} };
-$("shopBtn").onclick=()=>modal("🪴","花种小商店","用不完的温柔，换一颗新花种。",'<button class="primary" id="buySeed">领取花种 +2（免费）</button> <button class="primary" id="buyWater">领取露水 +2（免费）</button>');
-$("surpriseBtn").onclick=()=>{let x=surprises[Math.floor(Math.random()*surprises.length)];modal(...x)};
-$("letterBtn").onclick=()=>modal("📖","Shawn 的信","亲爱的 Wency：\n\n希望你忙碌的日子里，也能给自己留一点空白。累了就休息，开心时就尽情笑。无论今天顺不顺利，都别忘了有人一直惦记着你。\n\n— Shawn ♡");
-$("close").onclick=()=>$("modal").style.display="none";
-$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").style.display="none"};
-$("modal").addEventListener("click",e=>{if(e.target.id==="buySeed"){s.seeds+=2;persist();$("modal").style.display="none";toast("花种 +2 🌱")}if(e.target.id==="buyWater"){s.water=Math.min(10,s.water+2);persist();$("modal").style.display="none";toast("露水 +2 💧")}});
-let d=new Date(),today=d.toISOString().slice(0,10);$("date").textContent=`${d.getMonth()+1}月${d.getDate()}日 · ${["日","一","二","三","四","五","六"][d.getDay()]}`;
-$("daily").textContent=notes[(d.getDate()+d.getMonth())%notes.length];
-if(s.lastDay!==today){s.lastDay=today;s.water=Math.min(10,s.water+1);s.seeds=Math.min(12,s.seeds+1);localStorage.setItem("dearWencyV2",JSON.stringify(s))}
-render();
-</script></body></html>
+<script src="./garden.js"></script></body></html>

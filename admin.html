@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#edf2f8"><title>Shawn's Studio · Dear Wency</title><script src="./config.js"></script><script src="./api.js"></script>
+<style>
+:root{--ink:#526b83;--muted:#8395a6;--line:#dce6ee;--blue:#dce8f2;--paper:#fbfdff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eff4f8,#f8f1f4);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#53677a}.wrap{max-width:720px;margin:auto;padding:24px 16px 50px}.card{background:#ffffffed;border:1px solid white;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #4b627414}h1{font:32px Georgia,serif;margin:4px 0;color:#526f8b}h2{font-size:18px;font-weight:600;margin:0 0 14px}p,small{color:var(--muted);line-height:1.7}label{display:block;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:#53677a;font:inherit}textarea{min-height:130px;resize:vertical}.row{display:flex;gap:10px}.row>*{flex:1}.btn{border:0;border-radius:14px;padding:12px 17px;background:#6f8ba5;color:#fff;font-weight:600}.btn.secondary{background:#e8eff5;color:#526f8b}.btn.danger{background:#f7e8ec;color:#a65f75}.muted{font-size:12px}.hidden{display:none}.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.item p{white-space:pre-wrap;color:#627486}.status{font-size:11px;background:#edf3f7;border-radius:20px;padding:4px 8px}.notice{padding:12px;background:#fff4e5;border-radius:12px;color:#8d7047;font-size:13px;line-height:1.6}
+</style></head><body><main class="wrap">
+<p><a href="./" style="color:#526f8b">‹ 返回花园</a> · <a href="./diary.html" style="color:#526f8b">查看共享日记</a></p><h1>Shawn's Studio ♡</h1><p>A little place to send love. 这里仅供 Shawn 管理 Wency 的花园留言。</p>
+<section class="card" id="loginCard"><h2>后台登录</h2><label>邮箱</label><input id="email" type="email" autocomplete="username" placeholder="你的 Supabase 管理邮箱"><label>密码</label><input id="password" type="password" autocomplete="current-password" placeholder="Supabase 后台账号密码"><button class="btn" id="login" style="width:100%;margin-top:14px">登录管理后台</button><p id="loginMsg" class="muted"></p></section>
+<section class="card hidden" id="studio"><div class="row" style="align-items:center"><h2 style="margin:0">发布一条新留言</h2><button class="btn secondary" id="logout">退出登录</button></div>
+<label>内容类型</label><select id="type"><option value="daily">每日寄语</option><option value="letter">写给 Wency 的信</option></select>
+<label>标题（可选）</label><input id="title" maxlength="120" placeholder="例如：写给今天的你">
+<label>正文</label><textarea id="body" maxlength="10000" placeholder="写下今天想对 Wency 说的话……"></textarea>
+<div class="row"><div><label>展示时间</label><input id="when" type="datetime-local"></div><div><label>发布状态</label><select id="status"><option value="published">按设定时间发布</option><option value="draft">保存为草稿</option></select></div></div>
+<button class="btn" id="publish" style="width:100%;margin-top:16px">保存到云端</button><p id="saveMsg" class="muted"></p></section>
+<section class="card hidden" id="history"><h2>留言历史</h2><div id="items"></div></section>
+<div class="notice">安全提示：仅在自己的设备使用：本浏览器记住登录最长 100 天，退出后需重新登录；请勿把 service_role 密钥放进网页。花园的已发布寄语和信件可被公开读取。后台只有绑定 Shawn 身份的账号才能写入。</div>
+</main><script>
+let user=null;
+const $=id=>document.getElementById(id);
+function configOk(){return DW.ready()}
+async function api(path,opts={}){return DW.rest(path,{...opts,headers:{Prefer:"return=representation",...(opts.headers||{})}},true)}
+async function history(){const rows=await api("messages?select=id,type,title,body,status,published_at,created_at&owner_id=eq."+user.id+"&order=created_at.desc&limit=50");$("items").innerHTML="";rows.forEach(x=>{const el=document.createElement("div");el.className="item";const h=document.createElement("div");h.textContent=(x.type==="daily"?"每日寄语":"写给 Wency 的信")+" · "+(x.title||"无标题")+" · "+x.status;const p=document.createElement("p");p.textContent=x.body;const d=document.createElement("small");d.textContent=new Date(x.published_at).toLocaleString("zh-CN");const del=document.createElement("button");del.className="btn danger";del.textContent="删除";del.onclick=async()=>{if(!confirm("确定删除这条留言？"))return;try{await api("messages?id=eq."+x.id,{method:"DELETE"});await history()}catch(e){alert("删除失败："+e.message)}};el.append(h,d,p,del);$("items").append(el)})}
+async function openStudio(sess){user=sess.user;$("password").value="";$("loginCard").classList.add("hidden");$("studio").classList.remove("hidden");$("history").classList.remove("hidden");$("loginMsg").textContent="";await history()}
+$("login").onclick=async()=>{if(!configOk()){$("loginMsg").textContent="请先配置 Supabase。";return}$("login").disabled=true;$("loginMsg").textContent="正在登录……";try{const sess=await DW.login($("email").value.trim(),$("password").value,"shawn");await openStudio(sess)}catch(e){$("loginMsg").textContent=e.message;$("saveMsg").textContent=e.message}finally{$("login").disabled=false}};
+$("logout").onclick=()=>{DW.logout();user=null;$("items").replaceChildren();$("title").value="";$("body").value="";$("studio").classList.add("hidden");$("history").classList.add("hidden");$("loginCard").classList.remove("hidden");$("password").value=""};
+$("publish").onclick=async()=>{if(!user)return;const body=$("body").value.trim();if(!body){$("saveMsg").textContent="请先填写正文。";return}const local=$("when").value;const published_at=local?new Date(local).toISOString():new Date().toISOString();const payload={owner_id:user.id,type:$("type").value,title:$("title").value.trim(),body,status:$("status").value,published_at};$("saveMsg").textContent="正在保存……";try{const rows=await api("messages",{method:"POST",body:JSON.stringify(payload)});if(!rows?.length)throw Error("未收到云端保存确认");$("saveMsg").textContent="已保存到云端。Wency 下次打开或刷新花园时会看到已到发布时间的留言。";$("title").value="";$("body").value="";await history()}catch(e){$("saveMsg").textContent="保存失败："+e.message}};
+$("when").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+if(!configOk())$("loginMsg").textContent="部署前请先配置 config.js 中的 Supabase Project URL 和 anon/publishable key。";
+else (async()=>{$("login").disabled=true;$("loginMsg").textContent="正在恢复登录…";try{const sess=await DW.restore("shawn");if(sess)await openStudio(sess);else $("loginMsg").textContent="在本设备登录后，最长 100 天无需重新输入账号密码。"}catch(e){$("loginMsg").textContent=e.message}finally{$("login").disabled=false}})();
+
+function checkRememberedSession(){if(user&&!DW.active())location.reload()}
+window.addEventListener('storage',checkRememberedSession);
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();else checkRememberedSession()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRememberedSession()});
+setInterval(checkRememberedSession,60000);
+</script></body></html>
