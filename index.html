@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f8e9ee"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Dear Wency · 豆豆的秘密花园</title>
-<script src="./config.js"></script><script src="./api.js"></script>
+<script src="./config.js"></script><script src="./api.js?v=40"></script>
 <style>
 :root{--rose:#c77e98;--ink:#755b66;--muted:#a58c96;--paper:#fffaf7;--pink:#f4dce4;--green:#9bb79a}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fbf0f2,#f3edf8 60%,#eef4eb);min-height:100vh}
@@ -88,10 +88,11 @@ input{width:100%;padding:14px;border-radius:15px;border:1px solid #ead4dd;backgr
  <div class="heroButtons">
  <button id="waterBtn"><b>💧</b>浇水</button><button id="seedBtn"><b>🌱</b>播种</button><button id="shopBtn"><b>🪴</b>花种商店</button><button id="surpriseBtn"><b>💌</b>每日惊喜</button><button id="letterBtn"><b>📖</b>Shawn的信</button>
  </div>
- <p class="note">花园采用共享种植记录；名字仅标记操作者，不是身份验证。</p>
+ <p class="note">花园采用共享种植记录；名字仅标记操作者，不是身份验证。<a href="./town.html?v=40#garden" style="color:#607748">去温室 / 收藏成熟花 →</a></p>
 </section>
 <section class="section"><h2>今日寄语</h2><div class="message" id="daily"></div><div class="progress"><i id="xpbar"></i></div><p class="note" id="xptext">今天也在认真生活。</p></section>
 <section class="section"><h2>Shawn 留给你的小纸条</h2><div class="letter" id="letterText">今天也辛苦啦。希望你忙完一天之后，能把工作的事情暂时放一放，吃点喜欢的东西，舒舒服服地休息一会儿。你不需要每天都把所有事情做到最好，也不用总是那么懂事、那么替别人着想。偶尔把自己放在第一位，也完全没关系。愿你今晚睡得安稳，明天醒来又有新的好心情。</div><p class="note" id="letterMeta">— Shawn</p></section>
+<section class="section diaryLink" style="background:linear-gradient(135deg,#f4f8ed,#fff7e5);border:1px solid #dedfc7"><div><h2>🐾 我们的小世界 · 4.0</h2><p class="note">陪豆豆玩、收藏盛开的花、扩建温室、一起布置小家。还有双人信箱、心愿和回忆。</p></div><a class="primary" style="margin-top:8px;background:#687d54" href="./town.html?v=40">去我们的世界 ♡</a></section>
 <section class="section diaryLink"><div><h2>Wency’s Diary · 时光日记</h2><p class="note">记下今日心情，收藏每一个平凡的日子。私人日记由独立账号保护。</p></div><a class="primary" href="./diary.html">打开日记本 ♡</a></section><div class="footer">“愿你有奔赴热爱的勇气，也有享受日常的闲暇。”</div>
 </main>
 <div class="modal" id="modal"><div class="modalbox"><div class="big" id="emoji">💌</div><h3 id="mtitle">一份小惊喜</h3><p id="mtext"></p><div id="extra"></div><button class="primary" id="close" style="margin-top:12px">收下啦 ♡</button></div></div><div class="toast" id="toast"></div>

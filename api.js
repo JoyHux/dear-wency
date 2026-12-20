@@ -104,6 +104,28 @@ window.DW = (() => {
      return request('/rest/v1/'+path,opt,s.token);
    }
  }
+ // Private photo operations use the same refreshable, allowlisted session as diary.
+ async function media(operation,path,file=null){
+   if(!session)throw Error('请先登录。');
+   if(!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(path))throw Error('图片路径无效。');
+   const sid=session.sid,bucket='dear-wency-media',obj=path.split('/').map(encodeURIComponent).join('/');
+   async function run(s){
+     const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),40000);
+     const h={apikey:key,Authorization:'Bearer '+s.token};
+     let endpoint='/storage/v1/object/'+bucket+'/'+obj, method='GET',body;
+     if(operation==='download')endpoint='/storage/v1/object/authenticated/'+bucket+'/'+obj;
+     else if(operation==='upload'){method='POST';body=file;h['Content-Type']=file.type;h['x-upsert']='false'}
+     else if(operation==='delete'){method='DELETE';endpoint='/storage/v1/object/'+bucket;h['Content-Type']='application/json';body=JSON.stringify({prefixes:[path]})}
+     else throw Error('无效图片操作。');
+     try{
+       const r=await fetch(base+endpoint,{method,body,headers:h,cache:'no-store',signal:ctrl.signal});
+       if(!r.ok){const e=Error('图片操作失败 ('+r.status+')');e.status=r.status;throw e}
+       return operation==='download'?await r.blob():null;
+     }catch(e){if(e.name==='AbortError')throw Error('图片请求超时，请稍后重试。');throw e}finally{clearTimeout(timer)}
+   }
+   let s=await access(sid);if(!s)throw Error('登录已过期，请重新登录。');
+   try{return await run(s)}catch(e){if(e.status!==401)throw e;s=await access(sid,true);if(!s)throw Error('登录已过期，请重新登录。');return run(s)}
+ }
  function active(){const s=readStored();return !!session&&!!s&&session.sid===s.sid&&!expired(s)}
- return {ready,login,restore,logout,rest,active,session:()=>session,canRemember:()=>storageOK};
+ return {ready,login,restore,logout,rest,media,active,session:()=>session,canRemember:()=>storageOK};
 })();

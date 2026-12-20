@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f6ed"><title>我们的小世界 · Dear Wency</title>
+<link rel="stylesheet" href="./town.css?v=40">
+<script defer src="./config.js"></script><script defer src="./api.js?v=40"></script><script defer src="./town.js?v=40"></script>
+</head>
+<body>
+<main class="shell">
+<header class="top"><a href="./index.html">‹ 秘密花园</a><div class="brand">Dear Wency <small>4.0</small></div><button type="button" id="logout" class="quiet" hidden>退出</button></header>
+<div class="cover" id="cover"><div class="cover-text"><span class="eyebrow">SHAWN &amp; WENCY</span><h1>我们的小世界</h1><p id="season">每天一点点，把日子慢慢种成花。</p></div><span class="cover-cat">豆豆 · 金渐层</span></div>
+<section id="login-box" class="card login">
+<h2>欢迎回家</h2><p class="muted">请使用之前绑定的花园账号登录。你们的信件、相册和小家只有成员账号才能从网页访问。</p>
+<form id="login-form"><label>邮箱<input id="email" type="email" autocomplete="username" required placeholder="你的邮箱"></label><label>密码<input id="password" type="password" autocomplete="current-password" required placeholder="账号密码"></label><button class="primary wide">进入小世界</button></form>
+<p class="muted small">在同一浏览器中可以保持登录，最长约 100 天；清理缓存或会话失效时需要重新登录。</p><p id="login-status" role="status"></p>
+</section>
+<div id="app" hidden>
+<div class="account-bar"><span id="who">正在连接…</span><span class="currency">✦ <strong id="coins">—</strong> 花园币</span><button id="refresh" class="quiet" type="button">↻ 刷新</button></div>
+<nav id="nav" aria-label="小世界导航">
+<button data-tab="pet"><span>🐾</span>豆豆</button><button data-tab="garden"><span>🌱</span>花园</button><button data-tab="home"><span>🏡</span>小家</button><button data-tab="mail"><span>💌</span>信箱</button><button data-tab="life"><span>♡</span>心愿</button><button data-tab="album"><span>📷</span>相册</button>
+</nav>
+<div id="status" role="status" class="status" hidden></div>
+
+<section class="page" id="pet" hidden>
+<div class="card pet-card"><div class="section-head"><div><p class="overline">DOUDOU</p><h2>豆豆在等你</h2></div><span class="soft-pill" id="pet-level">亲密度 —</span></div>
+<button type="button" class="cat-picture" id="cat-touch" aria-label="摸摸豆豆"><span>摸摸豆豆 ♡</span></button>
+<div class="pet-progress" aria-label="亲密度进度"><i id="bond-bar"></i></div><p id="pet-last" class="muted small"></p>
+<div class="three" id="pet-actions"><button data-action="feed"><b>🐟</b>喂零食<small></small></button><button data-action="pet"><b>🤍</b>摸摸头<small></small></button><button data-action="play"><b>🧶</b>陪玩<small></small></button></div>
+<p class="muted small">两个人每天各有三次陪伴奖励，每项 +5 花园币。没空来也没关系，豆豆不会生病或降低亲密度。</p></div>
+<div class="card next-card"><div class="section-head"><h2>下次见面</h2><button data-goto="life" class="quiet">设置日期 ›</button></div><div id="next-date">还没有约定日期。</div></div>
+<div class="card note-card"><h2>慢慢攒起我们的幸福</h2><p>主花园每增加 1 点成长经验，小世界自动获得 2 花园币。陪伴豆豆、给温室花朵浇水、收藏成熟花，都能一点点攒出新家。</p><div class="two"><button data-goto="garden">看看花园</button><button data-goto="home">布置小家</button></div></div>
+</section>
+
+<section class="page" id="garden" hidden>
+<div class="card"><div class="section-head"><div><p class="overline">OUR GARDEN</p><h2>共种花园</h2></div><a class="quiet" href="./index.html">回 36 块主花圃 ›</a></div>
+<div class="garden-metrics"><div><strong id="main-count">—</strong><span>主花圃 / 36</span></div><div><strong id="green-count">—</strong><span>温室花圃</span></div><div><strong id="archive-count">—</strong><span>本页收藏</span></div></div>
+<h3>盛开的花，留下来</h3><p class="muted small">七级盛开的花可以永久收藏。收藏后原地清空，便能种下新的花；不会删除收藏记录。</p><div id="main-archive"></div></div>
+<div class="card"><div class="section-head"><div><h2>玻璃温室</h2><p id="green-info" class="muted small"></p></div><button id="expand" type="button" class="primary">扩建</button></div>
+<div class="greenhouse" id="greenhouse"><div class="green-roof"></div><p id="green-empty">还没有温室。攒些花园币，一起建造吧。</p><div id="green-plots" class="plot-grid"></div></div>
+<div id="green-controls" hidden><label>选择花种<select id="green-seed"></select></label><p id="green-selection" class="small">点选一块花圃</p><div class="three"><button id="green-plant">播种 · 4 币</button><button id="green-water">浇水</button><button id="green-archive">收藏</button></div><p class="muted small">温室每日共可种 2 株，每株每日最多成长一次，浇水 +2 币。</p></div></div>
+<div class="card"><div class="section-head"><h2>花朵图鉴</h2><button data-goto="album" class="quiet">记录现实的花 ›</button></div><div id="species-list" class="species-list"></div><p class="muted small">这里的花语是写给你们的小寓意。新增现实花朵记录后，它的花名也会出现在温室的花种列表中。</p></div>
+<div class="card"><div class="section-head"><h2>永不凋谢的收藏</h2><span class="soft-pill">花朵纪念册</span></div><div id="archive-list" class="stack"></div><div id="archive-pages" class="pager"></div></div>
+</section>
+
+<section class="page" id="home" hidden>
+<div class="card"><div class="section-head"><div><p class="overline">OUR LITTLE HOME</p><h2>一起布置小院</h2></div><span class="soft-pill">共享</span></div>
+<div id="yard-scene" class="scene yard"><div class="scene-sky"><span>庭院</span><i class="sun"></i></div><div class="scene-ground"></div><div class="scene-slots" id="yard-slots"></div><div class="scene-fence"></div></div>
+<p class="muted small">点选布置位置，然后从仓库选择已购买的装饰。对方刷新就能看到。</p></div>
+<div class="card"><div class="section-head"><h2>未来的小家</h2><button id="unlock-home" class="primary">建造 · 150 币</button></div>
+<div id="home-locked" class="locked"><div>🏡</div>从一间温暖的小房子开始。</div>
+<div id="room-scene" class="scene room" hidden><div class="room-wall L"></div><div class="room-wall R"></div><div class="room-window"></div><div class="scene-ground"></div><div class="scene-slots" id="room-slots"></div></div>
+<p class="muted small">小家解锁后，可以摆放沙发、地毯、书柜和豆豆的猫窝。</p></div>
+<div class="card"><div class="section-head"><h2>装饰仓库</h2><span id="slot-label" class="soft-pill">庭院位置 1</span></div><div id="inventory" class="shop-grid"></div><button id="remove-decor" class="quiet">收回此位置装饰</button></div>
+<div class="card"><h2>小小装饰店</h2><div id="shop" class="shop-grid"></div></div>
+</section>
+
+<section class="page" id="mail" hidden>
+<div class="card"><div class="section-head"><div><p class="overline">DEAR YOU</p><h2>双人信箱</h2></div><button id="send-heart" class="quiet">送一个想你 ♡</button></div><p class="muted small">只有两个成员能访问。定时礼物和胶囊到时间才会向对方开放正文。</p>
+<form id="mail-form"><label>信件类型<select id="mail-kind"><option value="letter">普通信件</option><option value="gift">定时小礼物</option><option value="capsule">时光胶囊</option></select></label><label>标题<input id="mail-title" maxlength="100" placeholder="今天想对你说…" required></label><label id="mail-time-label" hidden>开启时间（北京时间）<input id="mail-time" type="datetime-local"></label><label>想说的话<textarea id="mail-body" maxlength="6000" placeholder="那些值得记下的片刻…" required rows="5"></textarea></label><button class="primary wide">寄出</button></form></div>
+<div class="card"><h2>等待开启</h2><div id="locked-mail" class="stack"></div></div>
+<div class="card"><div class="section-head"><h2>来往信件</h2><span class="soft-pill">收件 / 寄件</span></div><div id="mail-list" class="stack"></div><div id="mail-pages" class="pager"></div></div>
+</section>
+
+<section class="page" id="life" hidden>
+<div class="card"><div class="section-head"><div><p class="overline">SOMEDAY WITH YOU</p><h2>见面倒计时</h2></div><span class="soft-pill">北京时间</span></div>
+<div id="date-list" class="stack"></div><div id="date-pages" class="pager"></div><form id="date-form" class="subform"><label>重要的日子<input id="date-title" maxlength="100" placeholder="比如：下一次见面" required></label><label>日期<input id="date-value" type="date" required min="2000-01-01" max="2100-12-31"></label><button class="primary wide">添加日期</button></form></div>
+<div class="card"><h2>双人心愿清单</h2><p class="muted small">那些想一起做的事，完成一个就打一个勾。</p><div id="wish-list" class="stack"></div><div id="wish-pages" class="pager"></div><form id="wish-form" class="subform"><label>一个小心愿<input id="wish-title" maxlength="120" placeholder="一起去看海…" required></label><label>备注（选填）<textarea id="wish-note" maxlength="1000" rows="2"></textarea></label><button class="primary wide">收藏心愿 ♡</button></form></div>
+</section>
+
+<section class="page" id="album" hidden>
+<div class="card"><div class="section-head"><div><p class="overline">MEMORIES</p><h2>我们的回忆相册</h2></div><span class="soft-pill">双人共享</span></div><form id="memory-form">
+<label>记录类型<select id="memory-type"><option value="photo">回忆相册</option><option value="flower">现实花朵图鉴</option></select></label>
+<label id="flower-label" hidden>花名<input id="flower-name" maxlength="80" placeholder="可以记录新的花种"></label><label>标题<input id="memory-title" required maxlength="100" placeholder="今天的小小幸福"></label><label>日期<input id="memory-date" required type="date"></label><label>照片（选填，JPG / PNG / WebP，5 MB 内）<input id="memory-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>故事 / 花语（选填）<textarea id="memory-note" rows="3" maxlength="2000" placeholder="记下这一天…"></textarea></label><button class="primary wide">保存回忆</button></form><p class="muted small">照片不会写入公开 GitHub 仓库，而是保存到成员限定的 Supabase Storage。请只上传双方愿意共享的内容。</p></div>
+<div class="card"><div class="section-head"><h2>翻看回忆</h2><select id="album-filter" aria-label="筛选相册"><option value="all">全部</option><option value="photo">相册</option><option value="flower">现实花朵</option></select></div><div id="memory-list" class="memory-grid"></div><div id="memory-pages" class="pager"></div></div>
+</section>
+<footer class="bottom"><a href="./diary.html">时光日记</a><span>·</span><a href="./index.html">每日寄语与花园</a><p>慢慢来，日子会越来越可爱。</p></footer>
+</div>
+</main>
+</body></html>
